@@ -4,6 +4,7 @@
 *.pem
 *.p12
 *.db
+*.pfx
 *.sqlite
 .htpasswd
 .DS_Store
