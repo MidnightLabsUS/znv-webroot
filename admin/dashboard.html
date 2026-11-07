@@ -5,7 +5,39 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zenvy Support | Dashboard</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0d12;color:#f1f3f8;font:14px Inter,Arial,sans-serif}.layout{display:flex;min-height:100vh}.sidebar{width:235px;background:#10131b;border-right:1px solid #222633;padding:25px 18px}.brand{font-size:21px;font-weight:750;margin:5px 10px 40px}.brand span{color:#8b9cff}.nav{padding:12px;color:#9299aa;border-radius:7px;margin:5px 0}.nav.active{background:#202638;color:white}.main{flex:1;padding:35px;max-width:1100px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}.muted{color:#9299aa}.pill{background:#193b2c;color:#6be4a2;padding:7px 11px;border-radius:20px;font-size:12px}.card{background:#121620;border:1px solid #252b39;border-radius:12px;padding:23px;margin-bottom:20px}.profile{display:flex;align-items:center;gap:17px}.avatar{width:58px;height:58px;background:#27324c;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:bold;color:#a9baff}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{padding:15px;background:#191e2a;border-radius:8px}.field small{display:block;color:#9299aa;margin-bottom:9px}.field strong{font-size:14px;overflow-wrap:anywhere}h1{font-size:25px;margin:0 0 8px}h2{font-size:16px;margin:0 0 20px}.status{color:#6be4a2}.footer{color:#656d7d;font-size:12px;margin-top:35px}@media(max-width:650px){.sidebar{width:65px;padding:20px 8px}.brand{font-size:0;margin:5px}.brand:first-letter{font-size:22px}.nav{font-size:0;text-align:center}.main{padding:22px 15px}.grid{grid-template-columns:1fr}.top{align-items:flex-start;gap:10px}}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d12;color:#f1f3f8;font:14px Inter,Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#10131b;border-right:1px solid #222633;padding:25px 18px}
+.brand{font-size:21px;font-weight:750;margin:5px 10px 40px}
+.brand span{color:#8b9cff}
+.nav{padding:12px;color:#9299aa;border-radius:7px;margin:5px 0}
+.nav.active{background:#202638;color:white}
+.main{flex:1;padding:35px;max-width:1100px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.muted{color:#9299aa}
+.pill{background:#193b2c;color:#6be4a2;padding:7px 11px;border-radius:20px;font-size:12px}
+.card{background:#121620;border:1px solid #252b39;border-radius:12px;padding:23px;margin-bottom:20px}
+.profile{display:flex;align-items:center;gap:17px}
+.avatar{width:58px;height:58px;background:#27324c;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:bold;color:#a9baff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{padding:15px;background:#191e2a;border-radius:8px}
+.field small{display:block;color:#9299aa;margin-bottom:9px}
+.field strong{font-size:14px;overflow-wrap:anywhere}
+h1{font-size:25px;margin:0 0 8px}
+h2{font-size:16px;margin:0 0 20px}
+.status{color:#6be4a2}
+.footer{color:#656d7d;font-size:12px;margin-top:35px}
+.error{color:#ff8585}
+@media(max-width:650px){
+.sidebar{width:65px;padding:20px 8px}
+.brand{font-size:0;margin:5px}
+.brand:first-letter{font-size:22px}
+.nav{font-size:0;text-align:center}
+.main{padding:22px 15px}
+.grid{grid-template-columns:1fr}
+.top{align-items:flex-start;gap:10px}
+}
 </style>
 </head>
 <body>
@@ -18,19 +50,30 @@
 <div class="nav">Settings</div>
 </aside>
 <main class="main">
-<div class="top"><div><h1>Dashboard</h1><div class="muted">Welcome to your Zenvy Support account.</div></div><span class="pill">● Authenticated</span></div>
+<div class="top">
+<div>
+<h1>Dashboard</h1>
+<div class="muted">Welcome to your Zenvy Support account.</div>
+</div>
+<span class="pill">● Authenticated</span>
+</div>
+
 <section class="card">
 <div class="profile">
 <div class="avatar" id="avatar">?</div>
-<div><h2 id="name" style="margin:0 0 6px">Loading...</h2><div class="muted" id="email">Loading account...</div></div>
+<div>
+<h2 id="name" style="margin:0 0 6px">Loading...</h2>
+<div class="muted" id="email">Loading account...</div>
+</div>
 </div>
 </section>
+
 <section class="card">
 <h2>Account information</h2>
 <div class="grid">
 <div class="field"><small>Full name</small><strong id="fullName">—</strong></div>
 <div class="field"><small>Email address</small><strong id="emailAddress">—</strong></div>
-<div class="field"><small>Account role</small><strong id="role">—</strong></div>
+<div class="field"><small>Platform role</small><strong id="role">—</strong></div>
 <div class="field"><small>Login method</small><strong id="method">—</strong></div>
 <div class="field"><small>Email verification</small><strong id="verified">—</strong></div>
 <div class="field"><small>Account ID</small><strong id="userId">—</strong></div>
@@ -39,28 +82,43 @@
 <div class="footer">Zenvy Support · Account Portal</div>
 </main>
 </div>
+
 <script>
 const API="https://auth.zenvysupport.com/api/auth";
+
+const roles={
+superadmin:"Super Admin",
+support:"Support",
+billing_ops:"Billing Operations",
+onboarding:"Onboarding",
+read_only:"Read Only",
+user:"User"
+};
+
 async function load(){
 const r=await fetch(API+"/get-session",{credentials:"include"});
 if(!r.ok)throw Error("Session unavailable");
+
 const s=await r.json();
 if(!s?.user)throw Error("Not logged in");
+
 const u=s.user;
-const provider=s.session?.impersonatedBy?"Impersonated":u.googleId||u.image&&u.image.includes("googleusercontent")?"Google":"Email & Password";
-const role=u.role||"User";
 const name=u.name||"Unnamed User";
+const rawRole=u.role||"user";
+const role=Array.isArray(rawRole)?rawRole.map(x=>roles[x]||x).join(", "):(roles[rawRole]||rawRole.replaceAll("_"," "));
+
 document.getElementById("name").textContent=name;
 document.getElementById("email").textContent=u.email||"";
 document.getElementById("fullName").textContent=name;
 document.getElementById("emailAddress").textContent=u.email||"—";
 document.getElementById("role").textContent=role;
-document.getElementById("method").textContent=provider;
+document.getElementById("method").textContent=sessionStorage.getItem("zenvy_login_method")||"Unknown";
 document.getElementById("verified").textContent=u.emailVerified?"Verified":"Not verified";
 document.getElementById("userId").textContent=u.id||"—";
 document.getElementById("avatar").textContent=name.charAt(0).toUpperCase();
 }
-load().catch(()=>location.href="/");
+
+load().catch(()=>location.replace("/"));
 </script>
 </body>
 </html>
