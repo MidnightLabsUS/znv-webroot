@@ -241,8 +241,11 @@ document.getElementById("google").onclick=async()=>{
   body:JSON.stringify({
    provider:"google",
    callbackURL:"https://admin.zenvysupport.com/dashboard.html"
-  })
- });
+});
+if(result.error){
+ alert(result.error.message);
+};
+
  const data=await res.json();
  if(data.url)location.href=data.url;
  else console.error(data);
