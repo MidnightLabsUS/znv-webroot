@@ -225,7 +225,7 @@ login.textContent="Login";
 return;
 }
 
-location.href="/admin/";
+location.href="/dashboard.html";
 }catch(e){
 showError("Unable to connect to the authentication server.");
 login.classList.remove("loading");
