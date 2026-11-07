@@ -240,7 +240,7 @@ document.getElementById("google").onclick=async()=>{
   credentials:"include",
   body:JSON.stringify({
    provider:"google",
-   callbackURL:"https://admin.zenvysupport.com"
+   callbackURL:"https://admin.zenvysupport.com/dashboard.html"
   })
  });
  const data=await res.json();
