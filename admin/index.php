@@ -232,7 +232,6 @@ login.classList.remove("loading");
 login.textContent="Login";
 }
 };
-
 document.getElementById("google").onclick=async()=>{
  const res=await fetch(`${API}/sign-in/social`,{
   method:"POST",
@@ -241,14 +240,15 @@ document.getElementById("google").onclick=async()=>{
   body:JSON.stringify({
    provider:"google",
    callbackURL:"https://admin.zenvysupport.com/dashboard.html"
-});
-if(result.error){
- alert(result.error.message);
-};
-
- const data=await res.json();
- if(data.url)location.href=data.url;
- else console.error(data);
+  })
+ });
+ const result=await res.json();
+ if(result.error){
+  alert(result.error.message);
+  return;
+ }
+ if(result.url)location.href=result.url;
+ else console.error(result);
 };
 
 document.getElementById("logoImg").onerror=()=>{
