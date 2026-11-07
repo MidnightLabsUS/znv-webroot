@@ -107,12 +107,16 @@ const name=u.name||"Unnamed User";
 const rawRole=u.role||"user";
 const role=Array.isArray(rawRole)?rawRole.map(x=>roles[x]||x).join(", "):(roles[rawRole]||rawRole.replaceAll("_"," "));
 
+  const accounts=await fetch(API+"/list-accounts",{credentials:"include"}).then(r=>r.json());
+const providers=[...new Set(accounts.map(a=>a.providerId))];
+
 document.getElementById("name").textContent=name;
 document.getElementById("email").textContent=u.email||"";
 document.getElementById("fullName").textContent=name;
 document.getElementById("emailAddress").textContent=u.email||"—";
 document.getElementById("role").textContent=role;
-document.getElementById("method").textContent=sessionStorage.getItem("zenvy_login_method")||"Unknown";
+
+document.getElementById("method").textContent=providers.map(p=>p==="credential"?"Email & Password":p==="google"?"Google":p).join(", ")||"Unknown";
 document.getElementById("verified").textContent=u.emailVerified?"Verified":"Not verified";
 document.getElementById("userId").textContent=u.id||"—";
 document.getElementById("avatar").textContent=name.charAt(0).toUpperCase();
