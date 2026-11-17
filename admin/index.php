@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admin Portal | Zenvy Support</title>
+<title>Login | Zenvy Support</title>
+<link rel="icon" type="image/x-icon" href="https://static-assets.zenvysupport.com/Branding/icons/Icon-Blue-NoBG.png">
+
 <style>
 :root{
 --bg:#000;
